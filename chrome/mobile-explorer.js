@@ -100,7 +100,7 @@
         String(document.documentElement.getAttribute("reader-mode") === "on")
       );
     });
-    right.appendChild(button);
+    theme.insertAdjacentElement("afterend", button);
   }
 
   function start() {

@@ -44,6 +44,13 @@
       document.body.classList.remove("theme-dark", "theme-light");
       document.body.classList.add("theme-" + theme);
     }
+    var themeButton = document.querySelector(".theme-toggle");
+    if (themeButton) {
+      themeButton.setAttribute(
+        "aria-label",
+        theme === "dark" ? "切换到浅色模式" : "切换到深色模式"
+      );
+    }
     document.dispatchEvent(new CustomEvent("themechange", { detail: { theme: theme } }));
   }
 
@@ -112,18 +119,33 @@
     clearStoredTheme();
     apply(systemTheme());
 
+    var right = document.querySelector("body > .header .header__right");
     var btn = document.querySelector(".theme-toggle");
-    if (btn && !btn.dataset.chromeBound) {
-      btn.dataset.chromeBound = "1";
+    if (btn) {
+      btn.setAttribute("role", "button");
+      if (!btn.hasAttribute("tabindex")) btn.setAttribute("tabindex", "0");
+    }
+    if (right && !right.dataset.themeBound) {
+      right.dataset.themeBound = "1";
       var toggle = function (e) {
+        var target = e.target && e.target.closest ? e.target.closest(".theme-toggle") : null;
+        if (!target || !right.contains(target)) return;
         e.preventDefault();
         e.stopPropagation();
         apply(current() === "dark" ? "light" : "dark");
       };
-      btn.addEventListener("click", toggle);
-      btn.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") toggle(e);
-      });
+      // 捕获阶段监听:点在 SVG/path 上也会命中,不依赖 span/button 自身的事件。
+      right.addEventListener("click", toggle, true);
+      right.addEventListener(
+        "keydown",
+        function (e) {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          var target = e.target && e.target.closest ? e.target.closest(".theme-toggle") : null;
+          if (!target || !right.contains(target)) return;
+          toggle(e);
+        },
+        true
+      );
     }
 
     // Quartz 自带按钮被 CSS 藏起来，但它的主题状态仍要同步。

@@ -260,10 +260,10 @@ body::-webkit-scrollbar,
    Quartz 的阅读模式按钮原本在左侧栏里:打开阅读模式后侧栏淡出,
    手机上打开探索后全屏目录层(z-index:100)又会盖住顶栏(z-index:90),
    两个入口都会找不到。把阅读模式按钮克隆进固定顶栏,侧栏原按钮隐藏。
-   header__right 是 row-reverse,order 最大 => 视觉最左,紧挨主题左侧。
+   header__right 手机端是 row-reverse;order 1 => 视觉上紧挨主题右侧。
    图标 20px 放在 24px 命中区里,和相邻图标保持同一视觉比例与 12.2px 间距。 */
 body > .header .header__right .header-readermode {
-  order: 3;
+  order: 1;
   width: 24px;
   height: 24px;
   padding: 0;
@@ -304,9 +304,9 @@ body > .header .header__right .header-readermode svg {
 }
 
 @media (min-width: 800px) {
-  /* 桌面 header__right 是正向 row:order 0 让它排在主题切换左侧 */
+  /* 桌面 header__right 是正向 row:order 2 让它排在主题切换右侧 */
   body > .header .header__right .header-readermode {
-    order: 0;
+    order: 2;
   }
 }
 
@@ -323,6 +323,14 @@ body > .header .header__right .theme-toggle {
   display: flex;
   align-items: center;
   justify-content: center;
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
 }
 
 /* 12b) 手机端把搜索放进探索页顶部;搜索组件原样移动,保留原有事件 */

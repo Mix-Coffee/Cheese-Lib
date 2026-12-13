@@ -38,6 +38,16 @@ def main() -> int:
     # 音乐按钮整块删除,不再加载 note-player.js
     header = re.sub(r'<span class="header-note\b.*?</span>\s*', "", header, count=1, flags=re.S)
 
+    # 主题切换做成真实 button:Safari 对 span 内部 SVG 的 click 不稳定,
+    # 也给键盘/辅助技术一个明确的按钮语义。
+    header = re.sub(
+        r'<span class="theme-toggle not-selectable">(.*?)</span>',
+        r'<button type="button" class="theme-toggle not-selectable" aria-label="切换深浅模式" title="切换深浅模式">\1</button>',
+        header,
+        count=1,
+        flags=re.S,
+    )
+
     # 两个箭头改为浏览器后退/前进语义
     header = header.replace('aria-label="上一级" title="上一级"', 'aria-label="后退" title="后退"')
     header = header.replace('aria-label="下一级" title="下一级"', 'aria-label="前进" title="前进"')
