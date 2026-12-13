@@ -364,8 +364,11 @@ body > .header .header__right .theme-toggle {
     transition: opacity 0.20s ease, visibility 0s linear 0s !important;
   }
 
+  /* 隐藏但不移出布局:保持侧栏原有高度,避免打开探索时正文被顶上去;
+     visibility/pointer-events 同时生效,不会出现闪一下或误触。 */
   html[reader-mode="on"] body.chrome-explorer-open .sidebar.left > :not(.explorer) {
-    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 
   html[reader-mode="on"] body.chrome-explorer-open .sidebar.left > .explorer {
