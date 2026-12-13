@@ -256,49 +256,51 @@ body::-webkit-scrollbar,
   height: 0 !important;
 }
 
-/* 12) 手机端固定顶栏要压在探索全屏层之上,并且在顶栏保留阅读模式入口
+/* 12) 顶栏阅读模式入口(桌面 + 手机)
    Quartz 的阅读模式按钮原本在左侧栏里:打开阅读模式后侧栏淡出,
-   打开探索后全屏目录层(z-index:100)又会盖住顶栏(z-index:90),
-   结果手机上两个入口都找不到。把阅读模式按钮克隆进固定顶栏,
-   并抬高顶栏层级;侧栏里原按钮在手机上隐藏,避免重复。 */
+   手机上打开探索后全屏目录层(z-index:100)又会盖住顶栏(z-index:90),
+   两个入口都会找不到。把阅读模式按钮克隆进固定顶栏,侧栏原按钮隐藏。
+   header__right 是 row-reverse,order 最大 => 视觉最左,紧挨主题左侧。
+   图标 20px 放在 24px 命中区里,和相邻图标保持同一视觉比例与 12.2px 间距。 */
+body > .header .header__right .header-readermode {
+  order: 3;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+body > .header .header__right .header-readermode svg {
+  position: static !important;
+  width: 18px !important;
+  height: 18px !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  stroke-width: 0.2 !important;
+}
+
+.sidebar.left .readermode {
+  display: none !important;
+}
+
 @media (max-width: 799px) {
   body > .header {
     z-index: 130 !important;
   }
-
-  body > .header .header__right .header-readermode {
-    order: 3; /* header__right 是 row-reverse;order 最大 => 视觉最左,紧挨主题左侧 */
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    margin: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    cursor: pointer;
-  }
-
-  body > .header .header__right .header-readermode svg {
-    position: static !important;
-    width: 24px !important;
-    height: 24px !important;
-    fill: currentColor !important;
-    stroke: currentColor !important;
-    stroke-width: 0.2 !important;
-  }
-
-  .sidebar.left .readermode {
-    display: none !important;
-  }
 }
 
 @media (min-width: 800px) {
-  body > .header .header-readermode {
-    display: none !important;
+  /* 桌面 header__right 是正向 row:order 0 让它排在主题切换左侧 */
+  body > .header .header__right .header-readermode {
+    order: 0;
   }
 }
 

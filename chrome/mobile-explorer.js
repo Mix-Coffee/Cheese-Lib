@@ -46,7 +46,6 @@
   }
 
   function moveReaderButton() {
-    if (window.innerWidth > 800) return;
     var right = document.querySelector("body > .header .header__right");
     var theme = right && right.querySelector(".theme-toggle");
     var nativeReader = document.querySelector(".sidebar.left .readermode");
