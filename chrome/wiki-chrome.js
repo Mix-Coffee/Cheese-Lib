@@ -55,10 +55,27 @@
     var body = document.body;
     if (!body) return;
     var header = document.querySelector("body > .header");
-    if (header) {
-      body.style.setProperty("--chrome-top", Math.round(header.getBoundingClientRect().height) + "px");
+    var h = header ? header.getBoundingClientRect().height : 0;
+
+    // SPA 的 nav 事件可能在 Quartz 换页/样式表重建的瞬间触发。
+    // 此时 header 还没套上顶栏样式，会被量成整页高度(例如 2616px)；
+    // 一旦写进 --chrome-top，body 的 padding-top 会把正文顶到屏幕外，
+    // 表现就是“URL 变了但内容不见”。只接受合理的顶栏高度，异常时保留旧值/兜底。
+    if (h >= 24 && h <= 200) {
+      body.style.setProperty("--chrome-top", Math.round(h) + "px");
+    } else if (!body.style.getPropertyValue("--chrome-top")) {
+      body.style.setProperty("--chrome-top", (window.innerWidth <= 684 ? 56 : 71) + "px");
     }
     body.style.setProperty("--chrome-bottom", "0px");
+  }
+
+  function syncChromeVarsSoon() {
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(syncChromeVars);
+      });
+    }
+    setTimeout(syncChromeVars, 120);
   }
 
   function syncScrolled() {
@@ -116,6 +133,7 @@
     }
 
     syncChromeVars();
+    syncChromeVarsSoon();
     syncScrolled();
   }
 
