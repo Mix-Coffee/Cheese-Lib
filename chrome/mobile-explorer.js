@@ -17,6 +17,35 @@
     document.body.classList.toggle("chrome-explorer-open", open);
   }
 
+  var searchHome = null;
+  var searchNext = null;
+
+  function moveSearch() {
+    var overlay = document.querySelector(".explorer .explorer-content");
+    if (!overlay) return;
+    var holder = overlay.querySelector(".chrome-explorer-search");
+    var search =
+      (holder && holder.querySelector(".search")) ||
+      document.querySelector(".sidebar.left .search");
+    if (!search) return;
+
+    if (window.innerWidth <= 800) {
+      if (!holder) {
+        holder = document.createElement("div");
+        holder.className = "chrome-explorer-search";
+        overlay.insertBefore(holder, overlay.firstChild);
+      }
+      if (!searchHome) {
+        searchHome = search.parentNode;
+        searchNext = search.nextSibling;
+      }
+      if (search.parentNode !== holder) holder.appendChild(search);
+    } else if (search.parentNode === holder) {
+      if (searchHome) searchHome.insertBefore(search, searchNext);
+      holder.remove();
+    }
+  }
+
   function moveButton() {
     if (window.innerWidth > 800) return;
     var right = document.querySelector("body > .header .header__right");
@@ -73,17 +102,20 @@
   function start() {
     moveButton();
     moveReaderButton();
+    moveSearch();
     collapse();
     syncExplorerOpenFlag();
     setTimeout(function () {
       moveButton();
       moveReaderButton();
+      moveSearch();
       collapse();
       syncExplorerOpenFlag();
     }, 80);
     setTimeout(function () {
       moveButton();
       moveReaderButton();
+      moveSearch();
       collapse();
       syncExplorerOpenFlag();
     }, 300);

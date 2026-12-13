@@ -304,6 +304,29 @@ body > .header .header__right .header-readermode svg {
   }
 }
 
+/* 12b) 手机端把搜索放进探索页顶部;搜索组件原样移动,保留原有事件 */
+.chrome-explorer-search {
+  width: 100%;
+  margin: 0 0 16px;
+}
+
+.chrome-explorer-search .search {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  flex: 1 1 auto;
+}
+
+.chrome-explorer-search .search-button {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  justify-content: flex-start;
+  gap: 8px;
+  border-radius: 8px;
+}
+
 /* 13) 阅读模式下打开探索:目录层在左/右侧栏内部,必须让侧栏重新可见
    否则 .explorer-content 会继承 sidebar 的 opacity:0,点探索只看到黑屏 */
 @media (max-width: 799px) {
