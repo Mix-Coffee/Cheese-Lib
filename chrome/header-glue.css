@@ -322,7 +322,9 @@ body > .header .header__right .theme-toggle {
 /* 12b) 手机端把搜索放进探索页顶部;搜索组件原样移动,保留原有事件 */
 .chrome-explorer-search {
   width: 100%;
-  margin: 0 0 16px;
+  /* 探索层本身已有 64px 顶部内边距;再拉开 12px,
+     搜索框与固定顶栏之间留出约 20px 的呼吸空间。 */
+  margin: 12px 0 16px;
 }
 
 .chrome-explorer-search .search {
