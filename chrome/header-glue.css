@@ -228,3 +228,75 @@ button.toc-header:active {
   box-shadow: none !important;
   -webkit-tap-highlight-color: transparent;
 }
+
+/* 11) 全局禁用点击/键盘焦点蓝框和原生滚动条
+   只做站点级覆盖,不改 Quartz 主题。
+   - 顶栏图标、导航箭头、目录按钮等点击后不再出现浏览器 focus ring
+   - 所有可滚动区域仍可滚动,只是不绘制滚动条
+*/
+* {
+  -webkit-tap-highlight-color: transparent !important;
+}
+*:focus,
+*:focus-visible,
+*:active {
+  outline: none !important;
+  outline-offset: 0 !important;
+}
+html,
+body,
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* 12) 手机端固定顶栏要压在探索全屏层之上,并且在顶栏保留阅读模式入口
+   Quartz 的阅读模式按钮原本在左侧栏里:打开阅读模式后侧栏淡出,
+   打开探索后全屏目录层(z-index:100)又会盖住顶栏(z-index:90),
+   结果手机上两个入口都找不到。把阅读模式按钮克隆进固定顶栏,
+   并抬高顶栏层级;侧栏里原按钮在手机上隐藏,避免重复。 */
+@media (max-width: 799px) {
+  body > .header {
+    z-index: 130 !important;
+  }
+
+  body > .header .header__right .header-readermode {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    cursor: pointer;
+  }
+
+  body > .header .header__right .header-readermode svg {
+    position: static !important;
+    width: 24px !important;
+    height: 24px !important;
+    fill: currentColor !important;
+    stroke: currentColor !important;
+    stroke-width: 0.2 !important;
+  }
+
+  .sidebar.left .readermode {
+    display: none !important;
+  }
+}
+
+@media (min-width: 800px) {
+  body > .header .header-readermode {
+    display: none !important;
+  }
+}

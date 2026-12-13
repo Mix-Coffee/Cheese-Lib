@@ -6,7 +6,7 @@ configuration:
   # 独立站点
   baseUrl: cheese-lib.pages.dev
   locale: zh-CN
-  enableSPA: false
+  enableSPA: true
   enablePopovers: true
   analytics:
     provider: null

@@ -38,15 +38,44 @@
     theme.insertAdjacentElement("afterend", button);
   }
 
+  function moveReaderButton() {
+    if (window.innerWidth > 800) return;
+    var right = document.querySelector("body > .header .header__right");
+    var theme = right && right.querySelector(".theme-toggle");
+    var nativeReader = document.querySelector(".sidebar.left .readermode");
+    if (!right || !theme || !nativeReader || right.querySelector(".header-readermode")) return;
+
+    var button = nativeReader.cloneNode(true);
+    button.removeAttribute("id");
+    button.classList.remove("readermode");
+    button.classList.add("header-readermode");
+    button.setAttribute("aria-label", "阅读模式");
+    button.setAttribute("title", "阅读模式");
+    button.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var current = document.querySelector(".sidebar.left .readermode") || nativeReader;
+      current.click();
+      button.setAttribute(
+        "aria-pressed",
+        String(document.documentElement.getAttribute("reader-mode") === "on")
+      );
+    });
+    theme.insertAdjacentElement("afterend", button);
+  }
+
   function start() {
     moveButton();
+    moveReaderButton();
     collapse();
     setTimeout(function () {
       moveButton();
+      moveReaderButton();
       collapse();
     }, 80);
     setTimeout(function () {
       moveButton();
+      moveReaderButton();
       collapse();
     }, 300);
   }
