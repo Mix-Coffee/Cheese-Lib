@@ -61,18 +61,16 @@
   function syncChromeVars() {
     var body = document.body;
     if (!body) return;
-    var header = document.querySelector("body > .header");
-    var h = header ? header.getBoundingClientRect().height : 0;
 
-    // SPA 的 nav 事件可能在 Quartz 换页/样式表重建的瞬间触发。
-    // 此时 header 还没套上顶栏样式，会被量成整页高度(例如 2616px)；
-    // 一旦写进 --chrome-top，body 的 padding-top 会把正文顶到屏幕外，
-    // 表现就是“URL 变了但内容不见”。只接受合理的顶栏高度，异常时保留旧值/兜底。
-    if (h >= 24 && h <= 200) {
-      body.style.setProperty("--chrome-top", Math.round(h) + "px");
-    } else if (!body.style.getPropertyValue("--chrome-top")) {
-      body.style.setProperty("--chrome-top", (window.innerWidth <= 684 ? 56 : 71) + "px");
-    }
+    // 顶栏高度由 header-glue.css 固定:
+    //   <=684px: 16px 上下 padding -> 56px
+    //   >684px : 20px 上下 padding -> 70.8px(取 71)
+    // SPA 换页瞬间样式表重建,header 会被量成 53/93 之类的过渡值;
+    // 之前的状态只拦截 2616px,93 被放行后 body padding-top 变成 93,
+    // 页面标题和探索按钮就会整体下移。这里不再测量过渡 DOM,直接用
+    // 站点自己的固定高度,换页前后保持一致。
+    var expected = window.innerWidth <= 684 ? 56 : 71;
+    body.style.setProperty("--chrome-top", expected + "px");
     body.style.setProperty("--chrome-bottom", "0px");
   }
 

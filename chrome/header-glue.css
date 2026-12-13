@@ -182,6 +182,11 @@ body > .header nav.menu span {
 /* 9) 移动端探索按钮移入顶栏,紧挨主题切换右侧;
       顶栏四个图标统一使用 .header__right 的 12.2px gap。 */
 @media (max-width: 800px) {
+  /* 标题/探索按钮整体下移 7px,使三者中心对齐:
+     标题 y=79 h=34(中心 96)、探索按钮 y=84 h=24(中心 96)、
+     搜索框 y=76 h=40(中心 96)。 */
+  .sidebar.left { padding-top: 23px !important; }
+
   .explorer .explorer-toggle.mobile-explorer {
     display: flex !important;
     position: static !important;
@@ -229,7 +234,7 @@ body > .header nav.menu span {
     align-items: center !important;
     justify-content: center !important;
     padding: 0 !important;
-    margin: 1px 0 0 0 !important;
+    margin: 8px 0 0 0 !important;
     color: inherit !important;
     background: transparent !important;
     border: 0 !important;
