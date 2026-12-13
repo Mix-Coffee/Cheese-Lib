@@ -48,6 +48,17 @@ body > .header a {
   font-weight: inherit;
 }
 
+/* 2.1) 左顶栏 logo 颜色与 Brew-Lab 首页一致
+   字体文件、字号、字重已经一致；之前视觉上偏细偏灰，主要是深色模式
+   继承了 Quartz 的 #a9a9b3，而 Brew-Lab 首页是 #F4EFFF。 */
+body > .header .logo__text {
+  color: #2E2018;
+}
+body.theme-dark > .header .logo__text,
+html[data-theme=dark] body > .header .logo__text {
+  color: #F4EFFF;
+}
+
 /* 2.2) 深/浅模式与两个箭头统一为站点顶栏图标间距 12.2px */
 body > .header .header__right {
   gap: 12.2px;
@@ -55,6 +66,20 @@ body > .header .header__right {
 body > .header .header__right > * {
   margin-left: 0 !important;
   margin-right: 0 !important;
+}
+
+/* 2.3) 反向链接不要被压成一条
+   Quartz 的 .backlinks 是 right sidebar 的 flex 子项，默认 flex-shrink:1；
+   它内部的 ul.overflow 又用 calc(100% - 2rem) 计算高度，结果被压到只剩
+   一行甚至半行。侧栏本身可以滚动，这里让反向链接自然展开即可。 */
+body > .page .right.sidebar .backlinks {
+  flex: 0 0 auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+body > .page .right.sidebar .backlinks > ul.overflow {
+  max-height: none !important;
+  overflow: visible !important;
 }
 
 /* 3) 正文给固定顶栏留出高度(高度由 wiki-chrome.js 实测同步) */
