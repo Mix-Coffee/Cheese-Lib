@@ -11,6 +11,12 @@
     explorer.classList.add("collapsed");
   }
 
+  function syncExplorerOpenFlag() {
+    var explorer = document.querySelector(".explorer");
+    var open = !!explorer && !explorer.classList.contains("collapsed");
+    document.body.classList.toggle("chrome-explorer-open", open);
+  }
+
   function moveButton() {
     if (window.innerWidth > 800) return;
     var right = document.querySelector("body > .header .header__right");
@@ -30,6 +36,7 @@
       var explorer = document.querySelector(".explorer");
       if (!explorer) return;
       explorer.classList.toggle("collapsed");
+      syncExplorerOpenFlag();
       button.setAttribute(
         "aria-expanded",
         String(!explorer.classList.contains("collapsed"))
@@ -61,22 +68,25 @@
         String(document.documentElement.getAttribute("reader-mode") === "on")
       );
     });
-    theme.insertAdjacentElement("afterend", button);
+    right.appendChild(button);
   }
 
   function start() {
     moveButton();
     moveReaderButton();
     collapse();
+    syncExplorerOpenFlag();
     setTimeout(function () {
       moveButton();
       moveReaderButton();
       collapse();
+      syncExplorerOpenFlag();
     }, 80);
     setTimeout(function () {
       moveButton();
       moveReaderButton();
       collapse();
+      syncExplorerOpenFlag();
     }, 300);
   }
 

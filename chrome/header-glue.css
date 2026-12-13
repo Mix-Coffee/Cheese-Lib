@@ -267,6 +267,7 @@ body::-webkit-scrollbar,
   }
 
   body > .header .header__right .header-readermode {
+    order: 3; /* header__right 是 row-reverse;order 最大 => 视觉最左,紧挨主题左侧 */
     width: 24px;
     height: 24px;
     padding: 0;
@@ -298,5 +299,14 @@ body::-webkit-scrollbar,
 @media (min-width: 800px) {
   body > .header .header-readermode {
     display: none !important;
+  }
+}
+
+/* 13) 阅读模式下打开探索:目录层在左/右侧栏内部,必须让侧栏重新可见
+   否则 .explorer-content 会继承 sidebar 的 opacity:0,点探索只看到黑屏 */
+@media (max-width: 799px) {
+  html[reader-mode="on"] body.chrome-explorer-open .sidebar.left,
+  html[reader-mode="on"] body.chrome-explorer-open .sidebar.right {
+    opacity: 1 !important;
   }
 }

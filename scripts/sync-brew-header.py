@@ -42,6 +42,13 @@ def main() -> int:
     header = header.replace('aria-label="上一级" title="上一级"', 'aria-label="后退" title="后退"')
     header = header.replace('aria-label="下一级" title="下一级"', 'aria-label="前进" title="前进"')
 
+    # 箭头 SVG 写死尺寸/描边:SPA 换页的瞬间样式表可能短暂缺失,
+    # 没有 width/height 的 SVG 会以默认 300x150 渲染,闪出巨大箭头。
+    header = header.replace(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+    )
+
     # Cheese-Lib 菜单项留在本站根目录;其余站内根路径都回到博客。
     header = header.replace('href="/cheese-lib/"', 'href="__CHEESE_LIB_ROOT__"')
     header = re.sub(r'href="/(?!/)', f'href="{SITE}/', header)
