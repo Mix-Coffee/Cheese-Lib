@@ -49,6 +49,24 @@
     if (open) ensureSearchButton();
   }
 
+  var searchObserver = null;
+  var searchTimer = 0;
+
+  function scheduleSearchCheck() {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () {
+      if (window.innerWidth <= 800) moveSearch();
+    }, 50);
+  }
+
+  function observeSidebarSearch() {
+    if (searchObserver || !window.MutationObserver) return;
+    searchObserver = new MutationObserver(scheduleSearchCheck);
+    // SPA 换页时 Quartz 可能晚于最后一次 start() 才插入新的 sidebar .search。
+    // 监听 DOM,保证新节点一出现就被搬进探索层,避免把标题/按钮往下推。
+    searchObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
   function moveSearch() {
     var overlay = document.querySelector(".explorer .explorer-content");
     if (!overlay) return;
@@ -146,6 +164,7 @@
     moveSearch();
     collapse();
     syncExplorerOpenFlag();
+    observeSidebarSearch();
     setTimeout(function () {
       moveButton();
       moveReaderButton();
