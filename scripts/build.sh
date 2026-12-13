@@ -75,7 +75,7 @@ fi
 
 echo "== [3/5] Quartz -> $OUTPUT =="
 if [ ! -d node_modules ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
-  npm ci --no-audit --no-fund
+  npm ci --include=dev --no-audit --no-fund
 else
   echo "  node_modules 已就绪，跳过安装"
 fi
