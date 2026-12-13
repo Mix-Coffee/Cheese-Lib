@@ -307,8 +307,13 @@ body > .header .header__right .header-readermode svg {
 /* 13) 阅读模式下打开探索:目录层在左/右侧栏内部,必须让侧栏重新可见
    否则 .explorer-content 会继承 sidebar 的 opacity:0,点探索只看到黑屏 */
 @media (max-width: 799px) {
-  html[reader-mode="on"] body.chrome-explorer-open .sidebar.left,
-  html[reader-mode="on"] body.chrome-explorer-open .sidebar.right {
+  html[reader-mode="on"] body.chrome-explorer-open .sidebar.left {
     opacity: 1 !important;
+  }
+  /* 只让探索目录层可见,不要连带把侧栏的标题、搜索框、间距块一起亮出来;
+     否则阅读模式下点探索时这些部件会闪一下再消失。 */
+  html[reader-mode="on"] body.chrome-explorer-open .sidebar.left > :not(.explorer) {
+    visibility: hidden !important;
+    opacity: 0 !important;
   }
 }
