@@ -333,6 +333,16 @@ body > .header .header__right .header-readermode svg {
 /* 12a) 顶栏所有图标统一 24px 的布局盒子。
    Quartz 原样式只在桌面给 .theme-toggle 写死 24px,手机端宽度由 22.35px
    的 SVG 撑开,导致手机端每个图标中心距比桌面少约 1.7px。 */
+/* 顶栏右侧图标颜色与 Brew-Lab 对齐:浅色暖棕,深色不是灰色而是浅紫白。 */
+body > .header .header__right {
+  color: #2E2018;
+}
+
+body.theme-dark > .header .header__right,
+html[data-theme="dark"] body > .header .header__right {
+  color: #F4EFFF;
+}
+
 body > .header .header__right .theme-toggle {
   width: 24px !important;
   height: 24px !important;
