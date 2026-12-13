@@ -48,30 +48,14 @@
 
   function moveButton() {
     if (window.innerWidth > 800) return;
-    var right = document.querySelector("body > .header .header__right");
-    var theme = right && right.querySelector(".theme-toggle");
-    var nativeButton = document.querySelector(".explorer .explorer-toggle.mobile-explorer");
-    if (!right || !theme || !nativeButton) return;
-    if (right.querySelector(".header-explorer")) return;
-
-    var button = nativeButton.cloneNode(true);
-    button.removeAttribute("id");
-    button.classList.remove("hide-until-loaded");
-    button.classList.add("header-explorer");
-    button.setAttribute("aria-expanded", "false");
-    button.addEventListener("click", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      var explorer = document.querySelector(".explorer");
-      if (!explorer) return;
-      explorer.classList.toggle("collapsed");
-      syncExplorerOpenFlag();
-      button.setAttribute(
-        "aria-expanded",
-        String(!explorer.classList.contains("collapsed"))
-      );
+    var nativeButton = document.querySelector(
+      ".explorer .explorer-toggle.mobile-explorer"
+    );
+    if (!nativeButton || nativeButton.dataset.chromeExplorerBound === "1") return;
+    nativeButton.dataset.chromeExplorerBound = "1";
+    nativeButton.addEventListener("click", function () {
+      setTimeout(syncExplorerOpenFlag, 0);
     });
-    theme.insertAdjacentElement("afterend", button);
   }
 
   function moveReaderButton() {

@@ -183,7 +183,20 @@ body > .header nav.menu span {
       顶栏四个图标统一使用 .header__right 的 12.2px gap。 */
 @media (max-width: 800px) {
   .explorer .explorer-toggle.mobile-explorer {
-    display: none !important;
+    display: flex !important;
+    position: static !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    width: 34px !important;
+    height: 24px !important;
+    overflow: visible !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: inherit !important;
+    background: transparent !important;
+    border: 0 !important;
   }
   body > .header .header__right .mobile-explorer {
     position: static !important;
@@ -392,6 +405,26 @@ body > .header .header__right .theme-toggle {
    保留布局空间所以正文不会跳位;淡出结束后 visibility:hidden,
    同时立刻关闭 pointer-events,原位置的链接也不会被误触。
    打开探索时只临时显示目录本身。 */
+
+/* 阅读模式:左上角保留原生探索按钮(Cheese-Lib 标题左侧),
+   否则按钮会随侧栏一起淡出,阅读模式里无法再打开目录。 */
+@media (max-width: 799px) {
+  html[reader-mode="on"] .sidebar.left {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+  }
+  html[reader-mode="on"] .sidebar.left > :not(.explorer) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  html[reader-mode="on"] .sidebar.left > .explorer {
+    display: flex !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
+
 @media (max-width: 799px) {
   html[reader-mode="on"] .sidebar.left,
   html[reader-mode="on"] .sidebar.right {
@@ -426,8 +459,8 @@ body > .header .header__right .theme-toggle {
    Brew-Lab 的四个图标不是等 gap:主题→下一项 15.9,阅读/音符→上一级 12.2,
    上一级→下一级 7.6。手机端主题盒子是 22.34px,不是 24px。
    这里按 Brew-Lab 实际坐标复刻,四个共用图标在桌面/手机都落在相同位置。
-   手机多出的探索按钮改为绝对定位在主题左侧的空隙里,不参与 flex 宽度,
-   否则 5 个图标右对齐不可能和 Brew 的 4 个图标保持严格同坐标。 */
+   手机探索按钮已回到左侧 Cheese-Lib 标题旁,不再放进顶栏;
+   因此顶栏只剩 Brew-Lab 的四个共用图标,可以严格同坐标。 */
 body > .header .header__right {
   gap: 0 !important;
   position: relative;
@@ -461,12 +494,6 @@ body > .header .header__right .header-reader-slot {
   body > .header .header__right .header-reader-slot {
     order: 1;
   }
-  body > .header .header__right .header-explorer {
-    position: absolute !important;
-    right: calc(100% + 12.2px) !important;
-    top: 0 !important;
-    margin: 0 !important;
-  }
 }
 
 /* Brew-Lab 的 22.34px 主题盒子只在真正手机断点(<=684)生效;
@@ -476,5 +503,24 @@ body > .header .header__right .header-reader-slot {
     width: 24px !important;
     min-width: 24px;
     flex: 0 0 24px;
+  }
+}
+
+/* 阅读模式最终覆盖:左侧探索按钮必须一直可见;其余侧栏子项隐藏。
+   这条放在旧的 opacity:0 规则之后,才能覆盖 sidebars 的淡出。 */
+@media (max-width: 799px) {
+  html[reader-mode="on"] .sidebar.left {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+  }
+  html[reader-mode="on"] .sidebar.left > :not(.explorer) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  html[reader-mode="on"] .sidebar.left > .explorer {
+    display: flex !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
   }
 }
