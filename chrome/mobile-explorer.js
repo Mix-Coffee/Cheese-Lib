@@ -11,10 +11,28 @@
     explorer.classList.add("collapsed");
   }
 
+  function placeExplorerButton(open) {
+    if (window.innerWidth > 800) return;
+    var explorer = document.querySelector(".explorer");
+    var button = document.querySelector(".explorer .explorer-toggle.mobile-explorer");
+    var holder = document.querySelector(".chrome-explorer-search");
+    if (!explorer || !button) return;
+
+    if (open && holder) {
+      if (button.parentNode !== holder) {
+        holder.insertBefore(button, holder.firstChild);
+      }
+    } else if (button.parentNode !== explorer) {
+      var content = explorer.querySelector(".explorer-content");
+      explorer.insertBefore(button, content || explorer.firstChild);
+    }
+  }
+
   function syncExplorerOpenFlag() {
     var explorer = document.querySelector(".explorer");
     var open = !!explorer && !explorer.classList.contains("collapsed");
     document.body.classList.toggle("chrome-explorer-open", open);
+    placeExplorerButton(open);
   }
 
   var searchHome = null;
@@ -42,6 +60,7 @@
       if (search.parentNode !== holder) holder.appendChild(search);
     } else if (search.parentNode === holder) {
       if (searchHome) searchHome.insertBefore(search, searchNext);
+      placeExplorerButton(false);
       holder.remove();
     }
   }
