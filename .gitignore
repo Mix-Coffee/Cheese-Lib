@@ -1,0 +1,7 @@
+node_modules/
+public/
+.quartz-cache/
+__pycache__/
+*.pyc
+*.log
+.DS_Store

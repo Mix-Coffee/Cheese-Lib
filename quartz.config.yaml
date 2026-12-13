@@ -1,0 +1,17 @@
+extends: default
+
+configuration:
+  pageTitle: Cheese-Lib
+  pageTitleSuffix: ""
+  # 独立站点
+  baseUrl: cheese-lib.pages.dev
+  locale: zh-CN
+  enableSPA: false
+  enablePopovers: true
+  analytics:
+    provider: null
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+    - .trash
