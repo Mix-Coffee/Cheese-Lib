@@ -11,28 +11,42 @@
     explorer.classList.add("collapsed");
   }
 
-  function placeExplorerButton(open) {
+  function ensureSearchButton() {
     if (window.innerWidth > 800) return;
-    var explorer = document.querySelector(".explorer");
-    var button = document.querySelector(".explorer .explorer-toggle.mobile-explorer");
     var holder = document.querySelector(".chrome-explorer-search");
-    if (!explorer || !button) return;
+    if (!holder || holder.querySelector(".explorer-search-toggle")) return;
+    var nativeButton = document.querySelector(
+      ".explorer .explorer-toggle.mobile-explorer"
+    );
+    if (!nativeButton) return;
 
-    if (open && holder) {
-      if (button.parentNode !== holder) {
-        holder.insertBefore(button, holder.firstChild);
-      }
-    } else if (button.parentNode !== explorer) {
-      var content = explorer.querySelector(".explorer-content");
-      explorer.insertBefore(button, content || explorer.firstChild);
-    }
+    // 不移动原生按钮(Quartz 的 SPA nav 处理会因按钮被搬走而重建出空目录),
+    // 在搜索行里放一个独立的克隆按钮。
+    var button = nativeButton.cloneNode(true);
+    button.removeAttribute("id");
+    button.classList.remove("explorer-toggle", "mobile-explorer", "hide-until-loaded");
+    button.classList.add("explorer-search-toggle");
+    button.setAttribute("aria-expanded", "false");
+    button.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var explorer = document.querySelector(".explorer");
+      if (!explorer) return;
+      explorer.classList.toggle("collapsed");
+      syncExplorerOpenFlag();
+      button.setAttribute(
+        "aria-expanded",
+        String(!explorer.classList.contains("collapsed"))
+      );
+    });
+    holder.insertBefore(button, holder.firstChild);
   }
 
   function syncExplorerOpenFlag() {
     var explorer = document.querySelector(".explorer");
     var open = !!explorer && !explorer.classList.contains("collapsed");
     document.body.classList.toggle("chrome-explorer-open", open);
-    placeExplorerButton(open);
+    if (open) ensureSearchButton();
   }
 
   var searchHome = null;
@@ -58,9 +72,9 @@
         searchNext = search.nextSibling;
       }
       if (search.parentNode !== holder) holder.appendChild(search);
+      ensureSearchButton();
     } else if (search.parentNode === holder) {
       if (searchHome) searchHome.insertBefore(search, searchNext);
-      placeExplorerButton(false);
       holder.remove();
     }
   }
