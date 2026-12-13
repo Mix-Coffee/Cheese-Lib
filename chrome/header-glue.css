@@ -276,7 +276,7 @@ body > .header .header__right .header-readermode {
   justify-content: center;
   flex: 0 0 auto;
   cursor: pointer;
-  opacity: 0.6;
+  opacity: 0.22; /* 和 .nav-arrow.is-off 的灰度一致 */
   transition: opacity 0.2s ease;
 }
 
