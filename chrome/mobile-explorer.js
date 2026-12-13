@@ -78,7 +78,14 @@
     var right = document.querySelector("body > .header .header__right");
     var theme = right && right.querySelector(".theme-toggle");
     var nativeReader = document.querySelector(".sidebar.left .readermode");
-    if (!right || !theme || !nativeReader || right.querySelector(".header-readermode")) return;
+    if (!right || !theme || !nativeReader) return;
+
+    var slot = right.querySelector(".header-reader-slot");
+    var existing = right.querySelector(".header-readermode");
+    if (existing) {
+      if (slot) slot.remove();
+      return;
+    }
 
     var button = nativeReader.cloneNode(true);
     button.removeAttribute("id");
@@ -100,7 +107,8 @@
         String(document.documentElement.getAttribute("reader-mode") === "on")
       );
     });
-    theme.insertAdjacentElement("afterend", button);
+    if (slot) slot.replaceWith(button);
+    else theme.insertAdjacentElement("afterend", button);
   }
 
   function start() {

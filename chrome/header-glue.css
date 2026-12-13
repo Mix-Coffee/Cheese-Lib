@@ -421,3 +421,50 @@ body > .header .header__right .theme-toggle {
     pointer-events: auto !important;
   }
 }
+
+/* 13) 严格对齐 Brew-Lab 右顶栏几何。
+   Brew-Lab 的四个图标不是等 gap:主题→下一项 15.9,阅读/音符→上一级 12.2,
+   上一级→下一级 7.6。手机端主题盒子是 22.34px,不是 24px。
+   这里按 Brew-Lab 实际坐标复刻,四个共用图标在桌面/手机都落在相同位置。
+   手机多出的探索按钮改为绝对定位在主题左侧的空隙里,不参与 flex 宽度,
+   否则 5 个图标右对齐不可能和 Brew 的 4 个图标保持严格同坐标。 */
+body > .header .header__right {
+  gap: 0 !important;
+  position: relative;
+}
+body > .header .header__right .theme-toggle {
+  margin-right: 15.9px !important;
+}
+body > .header .header__right .header-readermode,
+body > .header .header__right .header-reader-slot {
+  margin-right: 12.2px !important;
+}
+body > .header .header__right .nav-back {
+  margin-right: 7.6px !important;
+}
+body > .header .header__right .nav-fwd {
+  margin-right: 0 !important;
+}
+body > .header .header__right .header-reader-slot {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  order: 2;
+}
+@media (max-width: 799px) {
+  body > .header .header__right .theme-toggle {
+    width: 22.34px !important;
+    min-width: 22.34px;
+    flex: 0 0 22.34px;
+  }
+  body > .header .header__right .header-reader-slot {
+    order: 1;
+  }
+  body > .header .header__right .header-explorer {
+    position: absolute !important;
+    right: calc(100% + 12.2px) !important;
+    top: 0 !important;
+    margin: 0 !important;
+  }
+}

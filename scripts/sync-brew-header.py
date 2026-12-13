@@ -48,6 +48,15 @@ def main() -> int:
         flags=re.S,
     )
 
+    # 预留阅读模式按钮的位置:JS/插件还没就绪时也不会让右侧图标组位移。
+    header = re.sub(
+        r'(<button type="button" class="theme-toggle[^"]*"[^>]*>.*?</button>)',
+        r'\1<span class="header-reader-slot" aria-hidden="true"></span>',
+        header,
+        count=1,
+        flags=re.S,
+    )
+
     # 两个箭头改为浏览器后退/前进语义
     header = header.replace('aria-label="上一级" title="上一级"', 'aria-label="后退" title="后退"')
     header = header.replace('aria-label="下一级" title="下一级"', 'aria-label="前进" title="前进"')
