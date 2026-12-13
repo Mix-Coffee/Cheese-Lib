@@ -347,13 +347,31 @@ body > .header .header__right .theme-toggle {
 /* 13) 阅读模式下打开探索:目录层在左/右侧栏内部,必须让侧栏重新可见
    否则 .explorer-content 会继承 sidebar 的 opacity:0,点探索只看到黑屏 */
 @media (max-width: 799px) {
+  /* 阅读模式下侧栏直接退出布局,而不是只做 opacity:0。
+     否则原位置上的链接仍然可点击/可聚焦,会误触跳转。 */
+  html[reader-mode="on"] .sidebar.left,
+  html[reader-mode="on"] .sidebar.right {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  /* 只有按探索时临时恢复左侧栏,并且只保留探索目录本身;
+     标题、搜索、间距块等直接从布局里消失。 */
   html[reader-mode="on"] body.chrome-explorer-open .sidebar.left {
+    display: flex !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
     opacity: 1 !important;
   }
-  /* 只让探索目录层可见,不要连带把侧栏的标题、搜索框、间距块一起亮出来;
-     否则阅读模式下点探索时这些部件会闪一下再消失。 */
+
   html[reader-mode="on"] body.chrome-explorer-open .sidebar.left > :not(.explorer) {
-    visibility: hidden !important;
-    opacity: 0 !important;
+    display: none !important;
+  }
+
+  html[reader-mode="on"] body.chrome-explorer-open .sidebar.left > .explorer {
+    display: flex !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
   }
 }
