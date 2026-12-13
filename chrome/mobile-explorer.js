@@ -49,16 +49,21 @@
     if (open) ensureSearchButton();
   }
 
-  var searchHome = null;
-  var searchNext = null;
-
   function moveSearch() {
     var overlay = document.querySelector(".explorer .explorer-content");
     if (!overlay) return;
     var holder = overlay.querySelector(".chrome-explorer-search");
-    var search =
-      (holder && holder.querySelector(".search")) ||
-      document.querySelector(".sidebar.left .search");
+
+    // SPA 换页后 Sidebar 会重新渲染出一个新的 .search;旧节点可能还留在
+    // 探索层里。必须把「侧栏里、探索层外」的那个新节点搬进来,否则旧节点
+    // 占着位置,会把页面标题和探索按钮整体往下推约 49px。
+    var searches = Array.from(
+      document.querySelectorAll(".sidebar.left .search")
+    );
+    var outside = searches.find(function (el) {
+      return !holder || !holder.contains(el);
+    });
+    var search = outside || (holder && holder.querySelector(".search"));
     if (!search) return;
 
     if (window.innerWidth <= 800) {
@@ -67,14 +72,21 @@
         holder.className = "chrome-explorer-search";
         overlay.insertBefore(holder, overlay.firstChild);
       }
-      if (!searchHome) {
-        searchHome = search.parentNode;
-        searchNext = search.nextSibling;
+      if (outside) {
+        Array.from(holder.querySelectorAll(".search")).forEach(function (el) {
+          if (el !== outside) el.remove();
+        });
+        holder.appendChild(outside);
+      } else if (search.parentNode !== holder) {
+        holder.appendChild(search);
       }
-      if (search.parentNode !== holder) holder.appendChild(search);
       ensureSearchButton();
-    } else if (search.parentNode === holder) {
-      if (searchHome) searchHome.insertBefore(search, searchNext);
+    } else if (holder) {
+      if (holder.contains(search)) {
+        var sidebar = document.querySelector(".sidebar.left");
+        var explorer = sidebar && sidebar.querySelector(".explorer");
+        if (sidebar) sidebar.insertBefore(search, explorer || sidebar.firstChild);
+      }
       holder.remove();
     }
   }
