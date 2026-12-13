@@ -61,12 +61,14 @@ def main() -> int:
         print(f"没有可注入的页面: {public}")
         return 0
 
+    # data-persist 是 Quartz SPA 的约定:换页时保留 head 里的这个节点,
+    # 否则我们的两个样式表会被短暂卸载,顶栏/标题/探索按钮会在换页时闪动。
     links = "".join(
-        f'<link rel="stylesheet" href="/{rel}?v={asset_version(public, rel)}">'
+        f'<link rel="stylesheet" href="/{rel}?v={asset_version(public, rel)}" data-persist>'
         for rel in STYLES
     )
     scripts = "".join(
-        f'<script src="/{rel}?v={asset_version(public, rel)}" defer></script>'
+        f'<script src="/{rel}?v={asset_version(public, rel)}" defer data-persist></script>'
         for rel in SCRIPTS
     )
 
