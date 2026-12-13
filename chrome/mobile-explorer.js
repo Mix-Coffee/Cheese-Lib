@@ -86,6 +86,10 @@
     button.classList.add("header-readermode");
     button.setAttribute("aria-label", "阅读模式");
     button.setAttribute("title", "阅读模式");
+    button.setAttribute(
+      "aria-pressed",
+      String(document.documentElement.getAttribute("reader-mode") === "on")
+    );
     button.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
