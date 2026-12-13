@@ -468,3 +468,13 @@ body > .header .header__right .header-reader-slot {
     margin: 0 !important;
   }
 }
+
+/* Brew-Lab 的 22.34px 主题盒子只在真正手机断点(<=684)生效;
+   685-799 仍用 24px,否则这一段的主题按钮会比 Brew 左移 1.67px。 */
+@media (min-width: 685px) and (max-width: 799px) {
+  body > .header .header__right .theme-toggle {
+    width: 24px !important;
+    min-width: 24px;
+    flex: 0 0 24px;
+  }
+}
